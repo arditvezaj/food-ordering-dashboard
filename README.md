@@ -1,70 +1,72 @@
-# Getting Started with Create React App
+# QuickBite Dashboard
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+The web dashboard where a restaurant runs its orders and menu. Built with
+React 18 and Tailwind CSS, on top of the API in `food-ordering-backend`.
 
-## Available Scripts
+## What you can do with it
 
-In the project directory, you can run:
+| Page         | Purpose                                                                                     |
+| ------------ | ------------------------------------------------------------------------------------------- |
+| Overview     | Revenue, orders, best sellers and busy hours for the last 7, 30 or 90 days                  |
+| Kitchen      | Live board of open orders with a sound for new ones; move orders forward or cancel them     |
+| New order    | Take an order at the counter, by phone or for a table                                       |
+| Orders       | Search the history, see details, print receipts, mark orders as paid                        |
+| Menu         | Categories and dishes, photos, options such as size and extras, sold-out switch             |
+| Promotions   | Special offers, discount codes and announcements to customers                               |
+| Reviews      | Answer or hide customer reviews                                                             |
+| Customers    | Order history and points; give someone a staff role or block them                           |
+| Tables       | Tables and the QR codes that guests scan to order                                           |
+| Settings     | Opening hours, delivery fees, tax, points and pausing new orders                            |
 
-### `npm start`
+It works on phones and tablets, and has a light and a dark theme. Staff can
+work with orders and mark dishes as sold out. Only admins see revenue, answer
+reviews and change the menu, promotions, customers, tables and settings.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Run it locally
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+Start the API first (see the README of `food-ordering-backend`), then:
 
-### `npm test`
+```bash
+npm install
+npm start
+```
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Open <http://localhost:3000>. With the API's demo data, sign in as
+`admin@quickbite.test` or `staff@quickbite.test`, password `quickbite123`.
+Customer accounts can't sign in here.
 
-### `npm run build`
+The dashboard looks for the API at `http://localhost:4040`. To use another
+address, copy `.env.example` to `.env`, change `REACT_APP_API_URL` and restart.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Build for production
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+```bash
+REACT_APP_API_URL=https://api.example.com npm run build
+```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+In PowerShell, set the variable first:
+`$env:REACT_APP_API_URL = "https://api.example.com"`.
 
-### `npm run eject`
+The address becomes part of the build, so build again if it changes. Upload the
+`build/` folder to any static host, and configure the host to answer unknown
+paths with `index.html`. Add the dashboard's address to `CORS_ORIGINS` in the
+API.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## Code
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+| Folder in `src/` | Contents                                                             |
+| ---------------- | -------------------------------------------------------------------- |
+| `pages`          | One file per page                                                    |
+| `features`       | Forms and drawers, such as the dish editor and order details         |
+| `layout`         | Navigation, new order sound                                          |
+| `ui`             | Buttons, fields, dialogs, toasts and charts                          |
+| `lib`            | API client, session, data hooks, formatting                          |
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- `useApi(path)` loads data and `useSave()` changes it, both in
+  `src/lib/hooks.js`. They use TanStack Query for caching.
+- Colors are CSS variables in `src/index.css`, one set per theme, and Tailwind
+  classes such as `bg-surface` and `text-muted` refer to them.
+- New orders arrive by asking the API every 5 seconds, so no extra server is
+  needed.
+- Table QR codes contain `quickbite://table/<id>`. The customer app opens these
+  links, so change the format in both projects or in neither.
