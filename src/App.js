@@ -11,6 +11,7 @@ import Layout from "./layout/Layout";
 import { SessionProvider, useSession } from "./lib/session";
 import Kitchen from "./pages/Kitchen";
 import Login from "./pages/Login";
+import NewOrder from "./pages/NewOrder";
 import NotFound from "./pages/NotFound";
 import Orders from "./pages/Orders";
 import Overview from "./pages/Overview";
@@ -37,6 +38,7 @@ const router = createBrowserRouter([
         ],
       },
       { path: "/kitchen", element: <Kitchen /> },
+      { path: "/new-order", element: <NewOrder /> },
       { path: "/orders", element: <Orders /> },
       { path: "*", element: <NotFound /> },
     ],
