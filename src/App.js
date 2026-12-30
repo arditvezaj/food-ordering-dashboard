@@ -9,8 +9,10 @@ import {
 
 import Layout from "./layout/Layout";
 import { SessionProvider, useSession } from "./lib/session";
+import Kitchen from "./pages/Kitchen";
 import Login from "./pages/Login";
 import NotFound from "./pages/NotFound";
+import Orders from "./pages/Orders";
 import Overview from "./pages/Overview";
 import { Button, Empty } from "./ui";
 import { ToastProvider } from "./ui/Toast";
@@ -34,6 +36,8 @@ const router = createBrowserRouter([
           { path: "/", element: <Overview /> },
         ],
       },
+      { path: "/kitchen", element: <Kitchen /> },
+      { path: "/orders", element: <Orders /> },
       { path: "*", element: <NotFound /> },
     ],
   },
