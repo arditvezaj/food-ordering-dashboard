@@ -11,6 +11,7 @@ import Layout from "./layout/Layout";
 import { SessionProvider, useSession } from "./lib/session";
 import Login from "./pages/Login";
 import NotFound from "./pages/NotFound";
+import Overview from "./pages/Overview";
 import { Button, Empty } from "./ui";
 import { ToastProvider } from "./ui/Toast";
 
@@ -30,6 +31,7 @@ const router = createBrowserRouter([
       {
         element: <AdminRoute />,
         children: [
+          { path: "/", element: <Overview /> },
         ],
       },
       { path: "*", element: <NotFound /> },
