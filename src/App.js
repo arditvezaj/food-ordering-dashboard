@@ -9,6 +9,7 @@ import {
 
 import Layout from "./layout/Layout";
 import { SessionProvider, useSession } from "./lib/session";
+import Customers from "./pages/Customers";
 import Kitchen from "./pages/Kitchen";
 import Login from "./pages/Login";
 import Menu from "./pages/Menu";
@@ -17,6 +18,7 @@ import NotFound from "./pages/NotFound";
 import Orders from "./pages/Orders";
 import Overview from "./pages/Overview";
 import Promotions from "./pages/Promotions";
+import Reviews from "./pages/Reviews";
 import { Button, Empty } from "./ui";
 import { ToastProvider } from "./ui/Toast";
 
@@ -38,12 +40,14 @@ const router = createBrowserRouter([
         children: [
           { path: "/", element: <Overview /> },
           { path: "/promotions", element: <Promotions /> },
+          { path: "/customers", element: <Customers /> },
         ],
       },
       { path: "/kitchen", element: <Kitchen /> },
       { path: "/new-order", element: <NewOrder /> },
       { path: "/orders", element: <Orders /> },
       { path: "/menu", element: <Menu /> },
+      { path: "/reviews", element: <Reviews /> },
       { path: "*", element: <NotFound /> },
     ],
   },
