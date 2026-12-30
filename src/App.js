@@ -16,6 +16,7 @@ import NewOrder from "./pages/NewOrder";
 import NotFound from "./pages/NotFound";
 import Orders from "./pages/Orders";
 import Overview from "./pages/Overview";
+import Promotions from "./pages/Promotions";
 import { Button, Empty } from "./ui";
 import { ToastProvider } from "./ui/Toast";
 
@@ -36,6 +37,7 @@ const router = createBrowserRouter([
         element: <AdminRoute />,
         children: [
           { path: "/", element: <Overview /> },
+          { path: "/promotions", element: <Promotions /> },
         ],
       },
       { path: "/kitchen", element: <Kitchen /> },
