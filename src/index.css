@@ -1,22 +1,105 @@
+@import "@fontsource-variable/figtree";
+@import "@fontsource-variable/bricolage-grotesque";
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap");
-
-* {
-  box-sizing: border-box;
+:root {
+  color-scheme: light;
+  --canvas: 246 246 243;
+  --surface: 255 255 255;
+  --sunken: 238 238 233;
+  --line: 226 226 219;
+  --ink: 27 27 24;
+  --muted: 99 98 90;
+  --brand: 217 56 30;
+  --brand-strong: 184 43 20;
+  --on-brand: 255 255 255;
+  --good: 24 112 68;
+  --warn: 145 92 0;
+  --bad: 186 28 44;
+  --info: 32 98 168;
+  --star: 222 146 0;
+  --series-1: #d9381e;
+  --series-2: #2f7dd1;
+  --series-3: #00a586;
 }
 
-html {
-  font-family: "Noto Sans JP", sans-serif;
-  
+[data-theme="dark"] {
+  color-scheme: dark;
+  --canvas: 19 19 17;
+  --surface: 29 29 26;
+  --sunken: 40 40 36;
+  --line: 52 52 47;
+  --ink: 242 241 236;
+  --muted: 166 164 154;
+  --brand: 255 112 82;
+  --brand-strong: 255 138 112;
+  --on-brand: 32 12 6;
+  --good: 94 201 145;
+  --warn: 233 178 74;
+  --bad: 255 128 134;
+  --info: 122 180 240;
+  --star: 240 178 50;
+  --series-1: #f0583c;
+  --series-2: #4a94e6;
+  --series-3: #00a888;
 }
 
-body {
-  margin: 0;
-  object-fit: contain;
-  background-image: url("./assets/img/background.jpeg");
-  width: 100%;
-  height: 100%;
+@layer base {
+  body {
+    @apply bg-canvas font-sans text-ink antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display;
+  }
+  :focus-visible {
+    @apply outline outline-2 outline-offset-2 outline-brand;
+  }
+  ::selection {
+    @apply bg-brand/25;
+  }
+}
+
+@layer components {
+  .field {
+    @apply h-10 w-full rounded-lg border border-line bg-surface px-3 text-sm text-ink transition-colors placeholder:text-muted hover:border-muted/60 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25;
+  }
+  textarea.field {
+    @apply h-auto py-2 leading-relaxed;
+  }
+  .card {
+    @apply rounded-2xl border border-line bg-surface;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #print-area,
+  #print-area * {
+    visibility: visible;
+  }
+  #print-area {
+    position: absolute;
+    inset: 0;
+    display: block !important;
+    color: #000;
+    background: #fff;
+  }
 }
