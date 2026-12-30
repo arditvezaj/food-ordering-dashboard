@@ -19,6 +19,7 @@ import Orders from "./pages/Orders";
 import Overview from "./pages/Overview";
 import Promotions from "./pages/Promotions";
 import Reviews from "./pages/Reviews";
+import Tables from "./pages/Tables";
 import { Button, Empty } from "./ui";
 import { ToastProvider } from "./ui/Toast";
 
@@ -48,6 +49,7 @@ const router = createBrowserRouter([
       { path: "/orders", element: <Orders /> },
       { path: "/menu", element: <Menu /> },
       { path: "/reviews", element: <Reviews /> },
+      { path: "/tables", element: <Tables /> },
       { path: "*", element: <NotFound /> },
     ],
   },
